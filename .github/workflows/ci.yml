@@ -12,7 +12,7 @@ jobs:
     # v5.1.0 drew macos-15 whose Xcode 16.4 lacks `isolated deinit`).
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Run test harness
         run: swift run FileExplorerTests
