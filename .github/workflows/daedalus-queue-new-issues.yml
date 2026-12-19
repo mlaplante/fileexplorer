@@ -9,6 +9,10 @@ permissions:
 
 jobs:
   mark-ready:
+    # The repo is public, so anyone can open an issue. Only queue issues from
+    # people with push access; anything else waits for a manual "Ready" label
+    # instead of being handed straight to the autonomous agent.
+    if: contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
     runs-on: ubuntu-latest
     steps:
       - name: Add the Daedalus Ready label
